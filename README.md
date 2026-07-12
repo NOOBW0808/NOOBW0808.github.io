@@ -1,4 +1,5 @@
 这个信息可视化课程大作业主要功能是对图片的像素颜色进行聚类，聚类方法为 K-means 聚类，对图片像素颜色进行分析，然后用 ECharts 图表可视化每个类簇的颜色均值与像素数量。
+code文件夹中的index.html文件不能直接双击运行，必须用本地服务器打开
 在线访问网址为https://noobw0808.github.io/
 API Key：sk-jRErk49uakFuzTBuPQ6VaAGzshVk3NHfL27QYiCqm5r1q0M7
 （如果您自己有在CloseAI上申请的Key，请填写您自己的）
