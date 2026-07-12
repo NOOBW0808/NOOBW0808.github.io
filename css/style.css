@@ -1,0 +1,361 @@
+  :root{
+    --bg: #f5f4f0;
+    --panel: rgba(255, 255, 255, 0.85); 
+    --border: #e2e0d8;
+    --border-strong: #cfccc0;
+    --text: #26241f;
+    --text-secondary: #6b6858;
+    --accent: #3a6b52;
+    --accent-blue: #2f6fed; 
+    --accent-soft: #e7efe9;
+    --radius: 10px;
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html.is-file-protocol body{
+    display:none; 
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    padding:24px;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .bg-blur {
+    position: fixed;
+    top: -50px;
+    left: -50px;
+    right: -50px;
+    bottom: -50px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) brightness(0.95); 
+    z-index: -1;
+    transition: background-image 0.5s ease; 
+  }
+  .app{
+    max-width:1100px;
+    margin:0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  h1{
+    font-size:32px; 
+    font-weight:600;
+    margin: 10px 0 20px 0;
+    text-align: center; 
+    text-shadow: 0 2px 10px rgba(255,255,255,0.5); 
+  }
+  .toolbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:18px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:14px 18px;
+    margin-bottom:20px;
+    backdrop-filter: blur(10px); 
+  }
+  .control{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+  }
+  .control label{
+    color:var(--text-secondary);
+    white-space:nowrap;
+  }
+  .control input[type="range"]{
+    width:110px;
+    accent-color: var(--accent-blue); 
+  }
+  .control select{
+    height:32px;
+    border-radius:6px;
+    border:1px solid var(--border-strong);
+    background:#fff;
+    padding:0 8px;
+    font-size:13px;
+    color:var(--text);
+  }
+  .k-value{
+    display:inline-block;
+    min-width:18px;
+    font-weight:600;
+    color:var(--accent-blue);
+  }
+  .divider{
+    width:1px;
+    height:22px;
+    background:var(--border);
+  }
+  .seg-group{
+    display:flex;
+    border:1px solid var(--border-strong);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .seg-btn{
+    border:none;
+    background:#fff;
+    padding:6px 12px;
+    font-size:13px;
+    cursor:pointer;
+    color:var(--text-secondary);
+  }
+  .seg-btn + .seg-btn{
+    border-left:1px solid var(--border-strong);
+  }
+  .seg-btn.active{
+    background:var(--accent-blue);
+    color:#fff;
+  }
+  .status{
+    font-size:12px;
+    color:var(--text-secondary);
+    margin-left:auto;
+    background: rgba(255,255,255,0.6);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap:20px;
+  }
+  @media (max-width: 800px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:16px;
+    backdrop-filter: blur(10px);
+  }
+  /* 需求2：“聚类结果”及左侧标题字体颜色统一修改为黑色 */
+  .card h2{
+    font-size:13px;
+    font-weight:600;
+    color:var(--text); 
+    margin:0 0 12px 0;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+  }
+  .img-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .img-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 22px;
+  }
+  .img-box .img-title {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .img-action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  /* 需求3：精致的导出按钮样式 */
+  .export-btn {
+    display: none; /* 默认隐藏，切到重建图时才显示 */
+    border: 1px solid var(--accent-blue);
+    background: #fff;
+    color: var(--accent-blue);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .export-btn:hover {
+    background: var(--accent-blue);
+    color: #fff;
+  }
+  .img-box .img-tip {
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.05);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .img-switch-container {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 6px;
+    background: #f0efe9;
+    min-height: 200px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .img-switch-container:hover {
+    border-color: var(--accent-blue);
+  }
+  #sourceImg, #rebuildCanvas {
+    width: 100%;
+    display: block;
+    object-fit: contain;
+  }
+  #chart{
+    width:100%;
+    height:360px;
+  }
+  .swatch-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .swatch{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:4px 10px 4px 4px;
+    color:var(--text-secondary);
+    background: #fff;
+    cursor:pointer;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .swatch:hover{
+    border-color:var(--accent-blue);
+    box-shadow: 0 0 0 2px rgba(47,111,237,0.12);
+  }
+  /* 只有切换到"聚类重建图"状态时，色块才是可交互的，用呼吸发光效果提示用户可以悬浮 */
+  @keyframes swatchGlow{
+    0%, 100% { box-shadow: 0 0 0 0 rgba(47,111,237,0.28); border-color: var(--border); }
+    50% { box-shadow: 0 0 9px 2px rgba(47,111,237,0.55); border-color: var(--accent-blue); }
+  }
+  .swatch-list.interactive .swatch{
+    animation: swatchGlow 2.2s ease-in-out infinite;
+  }
+  .swatch-list.interactive .swatch:hover{
+    animation: none; /* 悬浮时定住，不要和描边同时抖动 */
+    border-color:var(--accent-blue);
+    box-shadow: 0 0 10px 3px rgba(47,111,237,0.5);
+  }
+  .swatch-list:not(.interactive) .swatch{
+    cursor:default; /* 原图状态下色块不可交互，鼠标样式还原为默认 */
+  }
+  .swatch-list:not(.interactive) .swatch:hover{
+    border-color:var(--border);
+    box-shadow:none;
+  }
+  .swatch .dot{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    border:1px solid rgba(0,0,0,.08);
+    flex-shrink:0;
+  }
+  .chart-card{
+    position: relative; 
+  }
+  .ai-harmony{
+    position:absolute;
+    top:14px;
+    right:14px;
+    z-index:5;
+  }
+  .ai-check-btn{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    border:1px solid var(--accent-blue);
+    background:#fff;
+    color:var(--accent-blue);
+    font-size:12px;
+    font-weight:600;
+    border-radius:20px;
+    padding:6px 12px;
+    cursor:pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .ai-check-btn:hover{
+    background:var(--accent-blue);
+    color:#fff;
+  }
+  .ai-check-btn:disabled{
+    opacity:.6;
+    cursor:default;
+  }
+  .ai-popover{
+    display:none;
+    position:absolute;
+    top:calc(100% + 8px);
+    right:0;
+    width:260px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    padding:14px;
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--text);
+  }
+  .ai-popover.open{
+    display:block;
+  }
+  .ai-popover input[type="password"]{
+    width:100%;
+    height:30px;
+    border:1px solid var(--border-strong);
+    border-radius:6px;
+    padding:0 8px;
+    font-size:12px;
+    margin:8px 0;
+    box-sizing:border-box;
+  }
+  .ai-popover .ai-btn-row{
+    display:flex;
+    gap:8px;
+    margin-top:8px;
+  }
+  .ai-popover button{
+    border:1px solid var(--accent-blue);
+    background:var(--accent-blue);
+    color:#fff;
+    font-size:12px;
+    border-radius:6px;
+    padding:5px 10px;
+    cursor:pointer;
+  }
+  .ai-popover button.ai-secondary{
+    background:#fff;
+    color:var(--text-secondary);
+    border-color:var(--border-strong);
+  }
+  .ai-result-swatches{
+    display:flex;
+    gap:4px;
+    margin:6px 0 10px;
+  }
+  .ai-result-swatches span{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    border:1px solid rgba(0,0,0,.08);
+  }
+  .ai-status-line{
+    color:var(--text-secondary);
+    font-size:11.5px;
+  }

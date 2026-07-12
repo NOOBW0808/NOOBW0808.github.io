@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片颜色聚类可视化</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/protocol-check.js"></script>
+<script src="js/echarts.min.js"></script>
+</head>
+<body>
+<div class="bg-blur" id="bgBlur"></div>
+
+<div class="app">
+  <h1>图片颜色聚类可视化</h1>
+
+  <div class="toolbar">
+    <div class="control">
+      <label for="kRange">聚类数 K</label>
+      <input type="range" id="kRange" min="2" max="10" value="5">
+      <span class="k-value" id="kValueLabel">5</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="control">
+      <label for="imgSelect">图片</label>
+      <select id="imgSelect">
+        <option value="01">01.jpg</option>
+        <option value="02">02.jpg</option>
+        <option value="03">03.jpg</option>
+        <option value="04">04.jpg</option>
+        <option value="05">05.jpg</option>
+        <option value="06" selected>06.jpg</option>
+        <option value="07">07.jpg</option>
+        <option value="custom">自定义图片</option>
+      </select>
+      <input type="file" id="fileInput" accept="image/*" style="display: none;">
+      <button type="button" id="reuploadBtn" class="seg-btn" style="display:none; border:1px solid var(--border-strong); border-radius:6px;">重新选择文件</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="control">
+      <label>图表样式</label>
+      <div class="seg-group" id="chartTypeGroup">
+        <button class="seg-btn active" data-value="bar">柱状图</button>
+        <button class="seg-btn" data-value="pie">饼图</button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="control">
+      <label>颜色空间</label>
+      <div class="seg-group" id="colorSpaceGroup">
+        <button class="seg-btn active" data-value="rgb">RGB</button>
+        <button class="seg-btn" data-value="lab">LAB</button>
+      </div>
+    </div>
+
+    <span class="status" id="statusLabel">就绪</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="img-box">
+        <div class="img-title-row">
+          <span class="img-title" id="imageDisplayTitle">原图</span>
+          <div class="img-action-group">
+            <button class="export-btn" id="exportImgBtn">导出重建图</button> <!-- 导出按钮 -->
+            <span class="img-tip">点击图片切换对比</span>
+          </div>
+        </div>
+        <div class="img-switch-container" id="imgSwitchContainer">
+          <img id="sourceImg" alt="待分析图片">
+          <canvas id="rebuildCanvas" style="display: none;"></canvas>
+        </div>
+      </div>
+      <div class="swatch-list" id="swatchList"></div>
+      <div id="swatchHint" style="font-size:11px;color:var(--text-secondary);margin-top:6px;">点击上方图片，切换到聚类重建图</div>
+    </div>
+    <div class="card chart-card">
+      <h2>聚类结果</h2> <!-- 颜色已在CSS中同步为黑色 -->
+
+      <div class="ai-harmony">
+        <button class="ai-check-btn" id="aiCheckBtn" title="用AI判断当前聚类出的颜色是否搭配和谐">
+          <span></span> AI 配色分析
+        </button>
+        <div class="ai-popover" id="aiPopover"></div>
+      </div>
+
+      <div id="chart"></div>
+    </div>
+  </div>
+</div>
+
+<canvas id="workCanvas" style="display:none;"></canvas>
+
+<script src="js/script.js"></script>
+</body>
+</html>
